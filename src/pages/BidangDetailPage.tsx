@@ -13,6 +13,8 @@ import { useUserProfile } from '../hooks/useUserProfile';
 import { useBidangStats, type BidangType } from '../hooks/useBidangStats';
 import { useMonthSelector } from '../hooks/useMonthSelector';
 import { formatPercent } from '../utils/format';
+import { hasKkm } from '../data/kkm';
+import { KkmStatus } from '../components/ui/KkmCards';
 
 const bidangConfig = {
   ketakmiran: {
@@ -150,6 +152,12 @@ export const BidangDetailPage: React.FC = () => {
             )}
           </div>
         </BentoCard>
+
+        {hasKkm(currentBidang) && (
+          <BentoCard size="medium" title="KKM" subtitle="Kriteria ketuntasan minimal" category={config.color as any} loading={loading}>
+            <KkmStatus bidang={currentBidang} score={kumulatif} hasData={activeParameters.length > 0} />
+          </BentoCard>
+        )}
 
         {currentBidang === 'aktualisasi' && (
           <BentoCard

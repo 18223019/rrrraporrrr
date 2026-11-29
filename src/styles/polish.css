@@ -257,3 +257,139 @@
     font-size: 2rem !important;
   }
 }
+
+/* ---------- KKM & status SP ---------- */
+.kkm-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  text-align: center;
+}
+
+.bento-card .kkm-value {
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #42291d !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.bento-card .kkm-caption {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8b6a52 !important;
+}
+
+.bento-card .kkm-badge,
+.bento-card .sp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.bento-card .kkm-badge {
+  padding: 0.35rem 0.9rem;
+  font-size: 0.92rem;
+}
+
+.bento-card .kkm-badge--pass,
+.bento-card .sp-badge--aman {
+  background: rgba(111, 133, 85, 0.18);
+  color: #4d6239 !important;
+}
+
+.bento-card .kkm-badge--below {
+  background: rgba(155, 79, 63, 0.15);
+  color: #8a3f31 !important;
+}
+
+.bento-card .sp-badge {
+  padding: 0.5rem 1.3rem;
+  font-size: 1.7rem;
+}
+
+.bento-card .sp-badge--sp1 {
+  background: rgba(212, 160, 23, 0.2);
+  color: #7a5410 !important;
+}
+
+.bento-card .sp-badge--sp2 {
+  background: rgba(155, 79, 63, 0.18);
+  color: #8a3f31 !important;
+}
+
+.bento-card .kkm-note {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #765743 !important;
+}
+
+.bento-card .kkm-note strong {
+  color: #42291d;
+}
+
+.sp-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.bento-card .sp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(118, 87, 67, 0.1);
+  color: #5f4030 !important;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.bento-card .sp-chip--below {
+  background: rgba(155, 79, 63, 0.15);
+  color: #8a3f31 !important;
+  font-weight: 700;
+}
+
+/* Kartu SP selebar penuh: badge di kiri, keterangan & daftar bidang di kanan */
+@media (min-width: 900px) {
+  .sp-card .kkm-card {
+    flex-direction: row;
+    justify-content: center;
+    gap: 2rem;
+    text-align: left;
+  }
+
+  .sp-card .sp-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    max-width: 34rem;
+  }
+
+  .sp-card .sp-list {
+    justify-content: flex-start;
+  }
+}
+
+.sp-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+@media (min-width: 900px) {
+  .sp-card .sp-detail {
+    align-items: flex-start;
+  }
+}
