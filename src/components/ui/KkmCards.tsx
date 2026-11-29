@@ -59,11 +59,11 @@ const SP_TEXT: Record<SpStatus["level"], { title: string; note: string }> = {
   aman: { title: "Aman", note: "Tidak ada SP bulan ini. Pertahankan yaa!" },
   sp1: {
     title: "SP 1",
-    note: "Ada 2 bidang atau lebih di bawah KKM. Yuk diskusikan dengan coach.",
+    note: "Ada 2 bidang atau lebih di bawah KKM..",
   },
   sp2: {
     title: "SP 2",
-    note: "Ada 2 bidang atau lebih di bawah KKM, termasuk Ketakmiran. Yuk segera temui coach.",
+    note: "Ada 2 bidang atau lebih di bawah KKM, termasuk Ketakmiran..",
   },
 };
 
