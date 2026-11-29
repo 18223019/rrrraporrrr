@@ -20,6 +20,8 @@ import { useRankings } from '../hooks/useRankings';
 import type { BidangType } from '../data/bidangConfig';
 import { getBidangGroup } from '../data/bidangConfig';
 import { formatPercent } from '../utils/format';
+import { computeSpStatus } from '../data/kkm';
+import { SpStatusCard } from '../components/ui/KkmCards';
 
 export const DashboardPage: React.FC = () => {
   // ⏱️ PAGE MOUNT TIMING
@@ -430,6 +432,18 @@ export const DashboardPage: React.FC = () => {
               animated={true}
             />
           </BentoCard>}
+
+          <BentoCard size="wide" className="bento-card-full sp-card" title="Status SP" subtitle="Berdasarkan KKM tiap bidang" loading={loading}>
+            <SpStatusCard
+              hasData={Boolean(stats) && (stats?.averageScore ?? 0) > 0}
+              status={computeSpStatus({
+                ketakmiran: stats?.ketakmiran,
+                pembinaan: stats?.pembinaan,
+                aktualisasi: stats?.aktualisasi,
+                internal: stats?.internal,
+              })}
+            />
+          </BentoCard>
 
           <BentoCard
             size="wide"
