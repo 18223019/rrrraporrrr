@@ -9,7 +9,7 @@ import type { ApiMeta } from '../services/api';
 import { useApiRoute } from './useApiRoute';
 
 // Tambahkan bulan baru di sini setiap kali sheet bulan berikutnya siap
-const ACTIVE_MONTHS = new Set(['Agustus26', 'September26', 'Oktober26']);
+const ACTIVE_MONTHS = new Set(['Agustus26', 'September26', 'Oktober26', 'November26']);
 
 export interface MonthOption {
   value: string;
@@ -57,6 +57,7 @@ export const useAvailableMonths = () => {
               { value: 'Agustus26', label: 'Agustus 2026', available: true },
               { value: 'September26', label: 'September 2026', available: true },
               { value: 'Oktober26', label: 'Oktober 2026', available: true },
+              { value: 'November26', label: 'November 2026', available: true },
             ]
         )
           .filter((month) => ACTIVE_MONTHS.has(month.value))
@@ -81,11 +82,12 @@ export const useAvailableMonths = () => {
         const fallbackMonths: MonthOption[] = [
           { value: 'Agustus26', label: 'Agustus 2026' },
           { value: 'September26', label: 'September 2026' },
-          { value: 'Oktober26', label: 'Oktober 2026', isDefault: true },
+          { value: 'Oktober26', label: 'Oktober 2026' },
+          { value: 'November26', label: 'November 2026', isDefault: true },
         ];
         
         setMonths(fallbackMonths);
-        setDefaultMonth('Oktober26');
+        setDefaultMonth('November26');
         
         console.warn('⚠️ [useAvailableMonths] Using fallback months');
       } finally {

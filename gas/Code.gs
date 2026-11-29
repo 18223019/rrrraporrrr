@@ -583,7 +583,7 @@ function summarizeAttendance(entries) {
 }
 
 function testGetAttendance() {
-  const result = getAttendance("Oktober26", "Hamdani");
+  const result = getAttendance("November26", "Hamdani");
   Logger.log(JSON.stringify(result, null, 2));
 }
 
@@ -1139,12 +1139,12 @@ Email otomatis – mohon tidak membalas email ini.`;
 // ========================================
 
 function testGetScores() {
-  const result = getScores("Oktober26");
+  const result = getScores("November26");
   Logger.log(JSON.stringify(result, null, 2));
 }
 
 function testGetScoreByName() {
-  const result = getScoreByName("Oktober26", "John");
+  const result = getScoreByName("November26", "John");
   Logger.log(JSON.stringify(result, null, 2));
 }
 
@@ -1162,21 +1162,21 @@ function testSendEmail() {
   const members = getMembersWithSecrets();
   if (members.success && members.data.length > 0) {
     const testMember = members.data[0];
-    const scores = getScores("Oktober26");
+    const scores = getScores("November26");
     if (scores.success && scores.data.length > 0) {
-      const result = sendRaporEmail(testMember, scores.data[0], "Oktober26");
+      const result = sendRaporEmail(testMember, scores.data[0], "November26");
       Logger.log("Email sent: " + result);
     }
   }
 }
 
 function testEmailBlast() {
-  const result = sendMonthlyRapor("Oktober26");
+  const result = sendMonthlyRapor("November26");
   Logger.log(JSON.stringify(result, null, 2));
 }
 
 function testSendEmailToAqeela() {
-  const targetMonth = "Oktober26";
+  const targetMonth = "November26";
   const targetEmail = "aqeelaamin25@gmail.com";
 
   const members = getMembersWithSecrets();

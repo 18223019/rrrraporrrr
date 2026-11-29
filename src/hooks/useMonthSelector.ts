@@ -34,6 +34,7 @@ function generateAcademicYearMonths(): MonthOption[] {
     { value: 'Agustus26', label: 'Agustus 2026', available: false },
     { value: 'September26', label: 'September 2026', available: false },
     { value: 'Oktober26', label: 'Oktober 2026', available: false },
+    { value: 'November26', label: 'November 2026', available: false },
   ];
 }
 
@@ -220,7 +221,7 @@ export const useMonthSelector = (username?: string): UseMonthSelectorReturn => {
             .map((month) => month.value);
           const availableValues = hasCurrentPeriodData
             ? availableValuesFromApi
-            : (isMalikah ? ['September26', 'Oktober26'] : ['Agustus26', 'September26', 'Oktober26']);
+            : (isMalikah ? ['September26', 'Oktober26', 'November26'] : ['Agustus26', 'September26', 'Oktober26', 'November26']);
           const availabilityMap = new Map(
             MONTH_BLUEPRINT.map((month) => [
               month.value,
