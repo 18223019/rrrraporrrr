@@ -189,10 +189,10 @@ const SEPTEMBER26_BIDANG_PARAMETER_CONFIG: BidangConfigMap = {
   ],
 };
 
-// Khusus Oktober26: Aktualisasi Diri = Wisdom Journey 55% + Asra Talk 45%.
+// Oktober26 & November26: Aktualisasi Diri = Wisdom Journey 55% + Asra Talk 45%.
 // English Day tidak aktif bulan ini (di sheet diisi -1) dan tampil sebagai
 // "bobot tidak aktif". Nilai bonus aktualisasi diri tetap ditambahkan.
-// Bulan berikutnya kembali ke bobot September (English Day aktif lagi).
+// Bulan lain memakai bobot September (English Day aktif, 50/20/30).
 const OKTOBER26_BIDANG_PARAMETER_CONFIG: BidangConfigMap = {
   ...SEPTEMBER26_BIDANG_PARAMETER_CONFIG,
   aktualisasi: [
@@ -247,14 +247,19 @@ const MONTH_NAME_INDEX: Record<string, number> = {
 };
 
 // Bulan yang memakai skema ketakmiran ala September26 (skor /100, bukan dinormalisasi bobot aktif)
-const KETAKMIRAN_PERCENT_SCALE_MONTHS = new Set(['September26', 'Oktober26']);
-// Bulan yang dapat bonus flat +10 di ketakmiran. Hapus 'Oktober26' kalau Oktober tidak ada bonus.
-const KETAKMIRAN_FLAT_BONUS_MONTHS = new Set(['September26', 'Oktober26']);
+const KETAKMIRAN_PERCENT_SCALE_MONTHS = new Set(['September26', 'Oktober26', 'November26']);
+// Bulan yang dapat bonus flat +10 di ketakmiran.
+const KETAKMIRAN_FLAT_BONUS_MONTHS = new Set(['September26', 'Oktober26', 'November26']);
+// Di spreadsheet, nilai Pembinaan dibulatkan ke atas (ROUNDUP) ke bilangan bulat.
+const PEMBINAAN_ROUNDUP_MONTHS = new Set(['September26', 'Oktober26', 'November26']);
 
 const OKTOBER25_CUTOFF_KEY = parseMonthKey('Oktober25');
 const NOVEMBER25_CUTOFF_KEY = parseMonthKey('November25');
 const SEPTEMBER26_CUTOFF_KEY = parseMonthKey('September26');
-const OKTOBER26_CUTOFF_KEY = parseMonthKey('Oktober26');
+// Bulan yang memakai bobot Aktualisasi 55/45
+const AKTUALISASI_55_45_MONTH_KEYS = new Set(
+  ['Oktober26', 'November26'].map((m) => parseMonthKey(m)),
+);
 
 function parseMonthKey(month?: string): number | null {
   if (!month) {
@@ -300,7 +305,7 @@ export const getBidangParameterConfig = (
     if (bidang === 'ketakmiran' && group === 'astri') {
       return SEPTEMBER26_ASTRI_KETAKMIRAN_CONFIG;
     }
-    if (OKTOBER26_CUTOFF_KEY !== null && parsedKey === OKTOBER26_CUTOFF_KEY) {
+    if (AKTUALISASI_55_45_MONTH_KEYS.has(parsedKey)) {
       return OKTOBER26_BIDANG_PARAMETER_CONFIG[bidang];
     }
     return SEPTEMBER26_BIDANG_PARAMETER_CONFIG[bidang];
@@ -365,13 +370,17 @@ const computeBidangScoreInternal = (
     });
   }
 
-  const score = activeWeight === 0
+  const rawScore = activeWeight === 0
     ? 0
     : bidang === 'osram'
       ? weightedSum / 100
       : bidang === 'ketakmiran' && KETAKMIRAN_PERCENT_SCALE_MONTHS.has(month ?? '')
         ? weightedSum / 100
       : weightedSum / activeWeight;
+  // toFixed(6) mencegah 80.0000001 ikut dibulatkan jadi 81
+  const score = bidang === 'pembinaan' && PEMBINAAN_ROUNDUP_MONTHS.has(month ?? '')
+    ? Math.ceil(Number(rawScore.toFixed(6)))
+    : rawScore;
   const bonusValue = bidang === 'aktualisasi'
     ? normalizeValue(getter('Nilai bonus aktualisasi diri'))
     : null;
