@@ -22,6 +22,10 @@ const SPREADSHEET_ID = "119JaNmuiLaYtmk96ibcV1kiNTaWQoAtWgKlx1nSV6tI";
 const CACHE_DURATION = 300; // 5 minutes in seconds
 const SHEET_METADATA = "metadata";
 
+// Alamat web rapor yang dicantumkan di email.
+// (rapor-asrama.salmanitb.site tidak aktif / DNS tidak ditemukan per 30 Nov 2026)
+const RAPOR_WEB_URL = "https://rapor-asrama-26-27.pages.dev/";
+
 // Spreadsheet "Penilaian Kehadiran 26/27" (beda file dengan rapor).
 // Akun pemilik deployment Apps Script harus punya akses (minimal Viewer).
 const ATTENDANCE_SPREADSHEET_ID = "1_GcrKUtzTLJagALWzX9p0PNaQML3O4uF8owIckt_q2U";
@@ -1005,7 +1009,7 @@ function sendRaporEmail(member, score, month) {
     return false;
   }
 
-  const baseUrl = "https://rapor-asrama.salmanitb.site/";
+  const baseUrl = RAPOR_WEB_URL;
   const campaignValue = month ? encodeURIComponent(month) : "latest";
   const loginUrl = `${baseUrl}?utm_source=email&utm_medium=rapor&utm_campaign=${campaignValue}`;
 
