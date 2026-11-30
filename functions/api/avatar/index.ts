@@ -13,6 +13,7 @@
 import { verifyFirebaseRequest } from '../../_lib/firebaseAuth';
 import {
   deleteAvatar,
+  getFirebaseProjectId,
   hasAvatarStorage,
   isValidUsername,
   jsonResponse,
@@ -32,14 +33,15 @@ const handlePost: PagesFunction<Env> = async ({ request, env }) => {
       message: 'Binding AVATAR_KV belum terpasang di Cloudflare (Settings → Bindings).',
     }, 500);
   }
-  if (!env.FIREBASE_PROJECT_ID) {
+  const projectId = getFirebaseProjectId(env);
+  if (!projectId) {
     return jsonResponse({
       error: 'FirebaseProjectIdMissing',
       message: 'Variabel FIREBASE_PROJECT_ID belum diisi di Cloudflare (Settings → Variables).',
     }, 500);
   }
 
-  const user = await verifyFirebaseRequest(request, env.FIREBASE_PROJECT_ID);
+  const user = await verifyFirebaseRequest(request, projectId);
   if (!user || !isValidUsername(user.username)) {
     return jsonResponse({ error: 'Unauthorized' }, 401);
   }
@@ -74,14 +76,15 @@ const handleDelete: PagesFunction<Env> = async ({ request, env }) => {
       message: 'Binding AVATAR_KV belum terpasang di Cloudflare (Settings → Bindings).',
     }, 500);
   }
-  if (!env.FIREBASE_PROJECT_ID) {
+  const projectId = getFirebaseProjectId(env);
+  if (!projectId) {
     return jsonResponse({
       error: 'FirebaseProjectIdMissing',
       message: 'Variabel FIREBASE_PROJECT_ID belum diisi di Cloudflare (Settings → Variables).',
     }, 500);
   }
 
-  const user = await verifyFirebaseRequest(request, env.FIREBASE_PROJECT_ID);
+  const user = await verifyFirebaseRequest(request, projectId);
   if (!user || !isValidUsername(user.username)) {
     return jsonResponse({ error: 'Unauthorized' }, 401);
   }

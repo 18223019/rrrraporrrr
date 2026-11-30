@@ -11,6 +11,7 @@ export type AvatarEnv = {
   AVATAR_KV?: KVNamespace;
   AVATAR_BUCKET?: R2Bucket;
   FIREBASE_PROJECT_ID?: string;
+  VITE_FIREBASE_PROJECT_ID?: string;
 };
 
 export interface StoredAvatar {
@@ -18,6 +19,10 @@ export interface StoredAvatar {
   contentType: string;
   version: string;
 }
+
+/** Project ID Firebase: pakai FIREBASE_PROJECT_ID, kalau kosong ambil VITE_FIREBASE_PROJECT_ID (isinya sama). */
+export const getFirebaseProjectId = (env: AvatarEnv) =>
+  (env.FIREBASE_PROJECT_ID || env.VITE_FIREBASE_PROJECT_ID || '').trim() || undefined;
 
 export const avatarKey = (username: string) => `avatars/${username.toLowerCase()}`;
 
