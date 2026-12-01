@@ -1179,6 +1179,41 @@ function testEmailBlast() {
   Logger.log(JSON.stringify(result, null, 2));
 }
 
+/**
+ * Kirim ulang rapor ke SATU santri, dicari dari username (Panggilan),
+ * lalu dikirim ke alamat email yang ditulis di sini (bukan dari metadata).
+ * Berguna kalau email di sheet metadata salah ketik.
+ */
+function resendRaporToUsername(username, targetEmail, targetMonth) {
+  const members = getMembersWithSecrets();
+  if (!members.success) {
+    Logger.log("Failed to load members: " + JSON.stringify(members));
+    return false;
+  }
+
+  const normalizedUsername = String(username || "").trim().toLowerCase();
+  const member = members.data.find(
+    (m) => String(m.username || "").trim().toLowerCase() === normalizedUsername
+  );
+  if (!member) {
+    Logger.log(`Member dengan username ${username} tidak ditemukan.`);
+    return false;
+  }
+
+  const scoreResponse = getScoreByName(targetMonth, member.username);
+  const scoreData = scoreResponse.success ? scoreResponse.data : {};
+
+  const recipient = Object.assign({}, member, { email: String(targetEmail).trim() });
+  const sent = sendRaporEmail(recipient, scoreData, targetMonth);
+  Logger.log(`Rapor ${targetMonth} untuk ${member.username} dikirim ke ${recipient.email}: ${sent}`);
+  return sent;
+}
+
+function testSendEmailToNana() {
+  // Email Nana di metadata tertulis "...@gmail.con" (typo)
+  resendRaporToUsername("Nana", "nbilahasn06@gmail.com", "November26");
+}
+
 function testSendEmailToAqeela() {
   const targetMonth = "November26";
   const targetEmail = "aqeelaamin25@gmail.com";
